@@ -121,6 +121,34 @@ permalink: /
 
   /* ---- Papers ---- */
   .paper + .paper { margin-top: 34px; }
+  .paper--illustrated {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 390px);
+    gap: 32px;
+    align-items: start;
+  }
+  .paper-copy { min-width: 0; }
+  .paper--illustrated .paper-abstract { grid-column: 1 / -1; max-width: none; margin: 0; }
+  .paper--illustrated details[open] { flex-basis: auto; }
+  .paper-figure {
+    position: relative; margin: 0; aspect-ratio: 13 / 9; min-height: 0;
+    background: #fff; border: 1px solid var(--rule); overflow: hidden;
+  }
+  .paper-figure > a { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .paper-figure img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+  /* Same two images, diagonal split and date labels as Tanner Regan's site. */
+  .greenfield-comparison { overflow: hidden; }
+  .greenfield-comparison img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+  .greenfield-comparison .comparison-before { clip-path: polygon(0 0, 100% 0, 0 100%); }
+  .greenfield-comparison .comparison-after { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+  .comparison-divider { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .comparison-date {
+    position: absolute; padding: 2.4px 6.4px; border-radius: 3px;
+    font: 700 10.4px/1.2 Arial, sans-serif; color: #fff;
+    background: rgba(0, 0, 0, 0.45); pointer-events: none;
+  }
+  .comparison-date--before { top: 6.4px; left: 6.4px; }
+  .comparison-date--after { bottom: 6.4px; right: 6.4px; }
   .paper-title { margin: 0; font-weight: 600; font-size: 18.5px; line-height: 1.5; }
   .paper-title a { color: var(--accent); }
   .paper-title a:hover { color: var(--accent-hover); }
@@ -154,6 +182,10 @@ permalink: /
 
   footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--faint); font-size: 13.5px; }
 
+  @media (max-width: 720px) {
+    .paper--illustrated { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .paper-figure { width: 100%; max-width: 440px; }
+  }
   @media (max-width: 640px) {
     body { font-size: 17px; }
     .wrap { padding: 44px 22px 56px; }
@@ -203,7 +235,8 @@ permalink: /
 
       <div class="group">
         <h2 class="section-label">Job Market Paper</h2>
-        <article class="paper">
+        <article class="paper paper--illustrated">
+          <div class="paper-copy">
           <p class="paper-title"><a href="/files/jmp_flm_minwage_lifetime.pdf" target="_blank" rel="noopener">Does the Minimum Wage Reduce Inequality? Current vs Lifetime Perspectives</a></p>
           <div class="actions">
             <details>
@@ -212,13 +245,20 @@ permalink: /
             </details>
             <a href="https://x.com/econ_libano/status/2125283610970280416" target="_blank" rel="noopener">Summary</a>
           </div>
+          </div>
+          <figure class="paper-figure">
+            <a href="/images/papers/wage_growth_h2_adjusted.png" target="_blank" rel="noopener" aria-label="View the adjusted two-year wage-growth figure at full size">
+              <img src="/images/papers/wage_growth_h2_adjusted.png" alt="Adjusted two-year wage growth by initial hourly wage: the 2006–2008 profile lies above the 2004–2006 profile for low-wage workers." width="2340" height="1920" loading="lazy">
+            </a>
+          </figure>
         </article>
       </div>
 
       <div class="group">
         <h2 class="section-label">Working Papers</h2>
 
-        <article class="paper">
+        <article class="paper paper--illustrated">
+          <div class="paper-copy">
           <p class="paper-title"><a href="/files/mob_decomp.pdf" target="_blank" rel="noopener">Decomposing Changes in Income Mobility Over Time</a></p>
           <div class="actions">
             <details>
@@ -226,9 +266,16 @@ permalink: /
               <div class="abstract"><p>An economy’s income mobility can change substantially over time. However, a substantial decline in population income mobility may either be the result of a decline in mobility within population subgroups, or of a growing share of population subgroups that are less mobile, such as women and older workers. This paper offers an exact decomposition of changes in mobility over time. Population income mobility is not a simple weighted average of subgroup mobilities, and can even be lower than that of every subgroup, a mild form of Simpson’s paradox. As a result, beyond compositional dynamics in the labor force, the dynamics of inequality and of between-group gaps also matter for aggregate mobility. I apply the decomposition to Portugal using administrative data on the universe of private-sector workers. Between 1986 and 2019, population wage mobility fell by around 23 percent, yet it remained broadly stable within age-gender-education groups, revealing the importance of structural differences between groups, such as their labor-force shares and income gaps. Finally, I find a Great Gatsby relationship across subgroups, with more unequal groups being less mobile, gender being the exception. Across time, however, inequality and intragenerational mobility are essentially unrelated.</p></div>
             </details>
           </div>
+          </div>
+          <figure class="paper-figure">
+            <a href="/images/papers/mobility_decomposition.svg" target="_blank" rel="noopener" aria-label="View the income-mobility decomposition at full size">
+              <img src="/images/papers/mobility_decomposition.svg" alt="Decomposition of changes in income mobility into within-group, compositional, inequality and group-gap terms." loading="lazy">
+            </a>
+          </figure>
         </article>
 
-        <article class="paper">
+        <article class="paper paper--illustrated">
+          <div class="paper-copy">
           <p class="paper-title"><a href="/files/Economics%20of%20Greenfield%20Urban%20Planning.pdf">Greenfield Urban Planning</a> <span class="status">(Submitted)</span> <span class="when">August, 2026</span></p>
           <p class="authors">With Vernon Henderson, Guy Michaels, Martina Manara, and Tanner Regan</p>
           <p class="prize"><a href="https://info.lse.ac.uk/staff/services/engagement-and-impact/impact-prize-2025">LSE Impact Prize</a>, 2025</p>
@@ -240,9 +287,20 @@ permalink: /
               </div>
             </details>
           </div>
+          </div>
+          <figure class="paper-figure">
+            <a class="greenfield-comparison" href="/files/Economics%20of%20Greenfield%20Urban%20Planning.pdf" aria-label="Read Greenfield Urban Planning: Tuangoma in June 2001 and May 2021">
+              <img class="comparison-before" src="/images/papers/greenfield_tuangoma2001.png" alt="Tuangoma, Dar es Salaam, in June 2001." width="600" height="379" loading="lazy">
+              <img class="comparison-after" src="/images/papers/greenfield_tuangoma2021.png" alt="Tuangoma, Dar es Salaam, in May 2021." width="600" height="379" loading="lazy">
+              <svg class="comparison-divider" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="100" y1="0" x2="0" y2="100" stroke="rgba(255,255,255,0.75)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+              <span class="comparison-date comparison-date--before">June 2001</span>
+              <span class="comparison-date comparison-date--after">May 2021</span>
+            </a>
+          </figure>
         </article>
 
-        <article class="paper">
+        <article class="paper paper--illustrated">
+          <div class="paper-copy">
           <p class="paper-title"><a href="/files/wpiea2021119-print-pdf.pdf">Will the Economic Impact of COVID-19 Persist? Prognosis from 21st Century Pandemics</a> <span class="status">(Pre-PhD)</span> <span class="when">April, 2021</span></p>
           <p class="authors">With Johannes Emmerling, Davide Furceri, Prakash Loungani, Jonathan Ostry, Pietro Pizzuto, Massimo Tavoni</p>
           <p class="series">IMF Working Paper 2021/119</p>
@@ -255,6 +313,12 @@ permalink: /
               </div>
             </details>
           </div>
+          </div>
+          <figure class="paper-figure">
+            <a href="/images/papers/pandemics_energy_climate.png" target="_blank" rel="noopener" aria-label="View the pandemic responses of energy use, emissions and their intensities at full size">
+              <img src="/images/papers/pandemics_energy_climate.png" alt="Four panels showing responses of final energy, fossil-fuel and industry CO2 emissions, energy intensity and emission intensity over five years after past pandemics." width="787" height="524" loading="lazy">
+            </a>
+          </figure>
         </article>
       </div>
 
@@ -345,6 +409,17 @@ permalink: /
 
 <script>
   (function () {
+    // Expand abstracts below both columns, keeping each illustration anchored.
+    document.querySelectorAll(".paper--illustrated").forEach(function (paper, index) {
+      var details = paper.querySelector("details");
+      var abstract = details.querySelector(".abstract");
+      abstract.id = "paper-abstract-" + index;
+      abstract.classList.add("paper-abstract");
+      abstract.hidden = !details.open;
+      paper.appendChild(abstract);
+      details.querySelector("summary").setAttribute("aria-controls", abstract.id);
+      details.addEventListener("toggle", function () { abstract.hidden = !details.open; });
+    });
     var links = document.querySelectorAll("nav a[data-nav]");
     function route(nav, fromClick) {
       if (["home", "research", "teaching"].indexOf(nav) < 0) nav = "home";

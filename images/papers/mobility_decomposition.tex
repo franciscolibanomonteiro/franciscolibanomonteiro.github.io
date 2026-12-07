@@ -1,0 +1,25 @@
+% Website illustration: same equation as the candidate's supplied box,
+% four compact labelled lines in a landscape box for the research page.
+% Render to PDF in local/ and export the single page to the adjacent SVG.
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath}
+\usepackage{lmodern}
+\begin{document}
+\fontsize{17}{21}\selectfont
+$\displaystyle
+\begin{aligned}
+\Delta\rho ={}&
+\underbrace{\omega_{M,t_0}\,\Delta\rho_M
+ + \omega_{W,t_0}\,\Delta\rho_W}_{\text{within}}
+\\
+&{}+\underbrace{\Delta n_M\,\nu_{M,t_1}\,\rho_{M,t_1}
+ + \Delta n_W\,\nu_{W,t_1}\,\rho_{W,t_1}}_{\text{compositional}}
+\\
+&{}+\underbrace{\Delta\nu_M\,n_{M,t_0}\,\rho_{M,t_1}
+ + \Delta\nu_W\,n_{W,t_0}\,\rho_{W,t_1}}_{\text{inequality}}
+\\
+&{}+\underbrace{\omega^{GAP}_{t_0}\,\Delta r^{GAP}
+ + \Delta\omega^{GAP}\,r^{GAP}_{t_1}}_{\text{group gap}},
+\end{aligned}
+$
+\end{document}
